@@ -718,3 +718,7 @@ For webhook requests that use `Expect: 100-continue`, apply authentication and h
 ### HTTP request-target validation
 
 Accept the webhook only in the reviewed origin-form path expected by the deployment. Reject absolute-form, authority-form, asterisk-form, unexpected query components, and path-normalization ambiguities before update parsing; do not redirect or acknowledge them, and keep diagnostics free of user-controlled target values.
+
+### HTTP/3 early-data replay protection
+
+Reject webhook requests delivered as TLS early data or HTTP `0-RTT` unless the deployment has an explicitly reviewed replay-safe policy. A replayed request must not generate another reading or consume quota; preserve update idempotency across protocol fallback and never treat transport acceptance as Telegram update acknowledgement.
