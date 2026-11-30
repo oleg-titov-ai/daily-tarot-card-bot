@@ -714,3 +714,7 @@ Maintenance note: document content length and formatting validation performed be
 ### `Expect: 100-continue` handling
 
 For webhook requests that use `Expect: 100-continue`, apply authentication and header-level size checks before accepting the body when the server stack permits it. Treat the interim response only as transport negotiation, enforce a bounded body timeout, and acknowledge a Telegram update only after the complete request has passed normal validation.
+
+### HTTP request-target validation
+
+Accept the webhook only in the reviewed origin-form path expected by the deployment. Reject absolute-form, authority-form, asterisk-form, unexpected query components, and path-normalization ambiguities before update parsing; do not redirect or acknowledge them, and keep diagnostics free of user-controlled target values.
