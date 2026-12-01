@@ -726,3 +726,7 @@ Reject webhook requests delivered as TLS early data or HTTP `0-RTT` unless the d
 ### Webhook method allowlist
 
 Accept only the configured webhook delivery method, normally `POST`, and reject `GET`, `HEAD`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`, and `TRACE` without parsing update data. Return a bounded method error without redirecting, creating a reading, consuming quota, or reflecting user-controlled headers in the response.
+
+### Webhook host validation
+
+Validate the effective `Host` against a fixed deployment allowlist before reading the webhook body. Trust `Forwarded` or `X-Forwarded-Host` only from reviewed proxies, reject duplicates and conflicting values, and never use an untrusted host to build redirects, links, cache keys, or Telegram acknowledgements.
