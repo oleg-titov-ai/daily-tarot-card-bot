@@ -730,3 +730,7 @@ Accept only the configured webhook delivery method, normally `POST`, and reject 
 ### Webhook host validation
 
 Validate the effective `Host` against a fixed deployment allowlist before reading the webhook body. Trust `Forwarded` or `X-Forwarded-Host` only from reviewed proxies, reject duplicates and conflicting values, and never use an untrusted host to build redirects, links, cache keys, or Telegram acknowledgements.
+
+### Hop-by-hop header sanitation
+
+At each trusted proxy boundary, remove or reject hop-by-hop fields named by `Connection`, including unreviewed `Keep-Alive`, `Proxy-Connection`, `TE`, `Trailer`, and `Upgrade` combinations. Do not forward conflicting framing hints to the application, parse update data from trailers, or acknowledge a request whose effective header set is ambiguous.
