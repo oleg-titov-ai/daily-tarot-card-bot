@@ -734,3 +734,7 @@ Validate the effective `Host` against a fixed deployment allowlist before readin
 ### Hop-by-hop header sanitation
 
 At each trusted proxy boundary, remove or reject hop-by-hop fields named by `Connection`, including unreviewed `Keep-Alive`, `Proxy-Connection`, `TE`, `Trailer`, and `Upgrade` combinations. Do not forward conflicting framing hints to the application, parse update data from trailers, or acknowledge a request whose effective header set is ambiguous.
+
+### HTTP/2 pseudo-header validation
+
+For HTTP/2 webhook delivery, require one well-formed `:method`, `:scheme`, `:authority`, and `:path` set in the correct position, consistent with the reviewed endpoint. Reject duplicates, forbidden connection fields, authority/Host conflicts, and unexpected protocol forms before reading update data or acknowledging Telegram.
