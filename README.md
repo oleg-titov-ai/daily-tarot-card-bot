@@ -722,3 +722,7 @@ Accept the webhook only in the reviewed origin-form path expected by the deploym
 ### HTTP/3 early-data replay protection
 
 Reject webhook requests delivered as TLS early data or HTTP `0-RTT` unless the deployment has an explicitly reviewed replay-safe policy. A replayed request must not generate another reading or consume quota; preserve update idempotency across protocol fallback and never treat transport acceptance as Telegram update acknowledgement.
+
+### Webhook method allowlist
+
+Accept only the configured webhook delivery method, normally `POST`, and reject `GET`, `HEAD`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`, and `TRACE` without parsing update data. Return a bounded method error without redirecting, creating a reading, consuming quota, or reflecting user-controlled headers in the response.
