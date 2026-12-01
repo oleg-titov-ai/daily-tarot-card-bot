@@ -738,3 +738,7 @@ At each trusted proxy boundary, remove or reject hop-by-hop fields named by `Con
 ### HTTP/2 pseudo-header validation
 
 For HTTP/2 webhook delivery, require one well-formed `:method`, `:scheme`, `:authority`, and `:path` set in the correct position, consistent with the reviewed endpoint. Reject duplicates, forbidden connection fields, authority/Host conflicts, and unexpected protocol forms before reading update data or acknowledging Telegram.
+
+### HTTP/3 QPACK limits
+
+Apply bounded QPACK table, blocked-stream, header-count, and decoded-size limits before processing an HTTP/3 webhook request. Reject decompression errors, excessive dynamic references, duplicate security fields, and header expansion beyond the reviewed budget without parsing the update body or acknowledging Telegram.
