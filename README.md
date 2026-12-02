@@ -746,3 +746,7 @@ Apply bounded QPACK table, blocked-stream, header-count, and decoded-size limits
 ### PROXY protocol trust boundary
 
 Accept PROXY protocol v1 or v2 metadata only from explicitly configured load balancers and before the HTTP parser starts. Reject malformed, duplicated, or unexpected headers, never trust advertised client addresses for authentication, and do not expose source addresses in routine logs or Telegram responses.
+
+### Mutual-TLS trust boundary
+
+If mutual TLS is enabled for webhook ingress, validate the client certificate chain, intended usage, trusted issuer, validity window, and revocation policy at the terminating edge. Forward only a signed, bounded verification result from reviewed proxies; never trust a user-supplied certificate header or expose certificate details in logs.
