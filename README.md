@@ -750,3 +750,7 @@ Accept PROXY protocol v1 or v2 metadata only from explicitly configured load bal
 ### Mutual-TLS trust boundary
 
 If mutual TLS is enabled for webhook ingress, validate the client certificate chain, intended usage, trusted issuer, validity window, and revocation policy at the terminating edge. Forward only a signed, bounded verification result from reviewed proxies; never trust a user-supplied certificate header or expose certificate details in logs.
+
+### JSON structural limits
+
+Before mapping a Telegram update, enforce bounded JSON depth, object-member count, array length, string size, and numeric range, and require the documented top-level object shape. Reject duplicate members and malformed surrogate pairs without partial processing, quota use, reading generation, or sensitive payload logging.
