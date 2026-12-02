@@ -758,3 +758,7 @@ Before mapping a Telegram update, enforce bounded JSON depth, object-member coun
 ## Transport check — TLS SNI and Host consistency
 
 At the TLS edge, map Server Name Indication to an allowlisted webhook host and require the forwarded authority or `Host` value to resolve to the same canonical route. Reject missing, conflicting, or unrecognized names before parsing a Telegram update, never use SNI as application identity or authorization, and keep names and request details out of routine diagnostics.
+
+## Transport check — TLS ALPN negotiation
+
+At the webhook edge, allow only reviewed application protocols advertised through ALPN and route each negotiated protocol to a parser with matching framing rules. Reject absent, unknown, or downgraded negotiation before reading a Telegram payload, never infer application authorization from ALPN, and record only a normalized protocol outcome without request or client identifiers.
