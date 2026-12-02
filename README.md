@@ -742,3 +742,7 @@ For HTTP/2 webhook delivery, require one well-formed `:method`, `:scheme`, `:aut
 ### HTTP/3 QPACK limits
 
 Apply bounded QPACK table, blocked-stream, header-count, and decoded-size limits before processing an HTTP/3 webhook request. Reject decompression errors, excessive dynamic references, duplicate security fields, and header expansion beyond the reviewed budget without parsing the update body or acknowledging Telegram.
+
+### PROXY protocol trust boundary
+
+Accept PROXY protocol v1 or v2 metadata only from explicitly configured load balancers and before the HTTP parser starts. Reject malformed, duplicated, or unexpected headers, never trust advertised client addresses for authentication, and do not expose source addresses in routine logs or Telegram responses.
