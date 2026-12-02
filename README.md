@@ -754,3 +754,7 @@ If mutual TLS is enabled for webhook ingress, validate the client certificate ch
 ### JSON structural limits
 
 Before mapping a Telegram update, enforce bounded JSON depth, object-member count, array length, string size, and numeric range, and require the documented top-level object shape. Reject duplicate members and malformed surrogate pairs without partial processing, quota use, reading generation, or sensitive payload logging.
+
+## Transport check — TLS SNI and Host consistency
+
+At the TLS edge, map Server Name Indication to an allowlisted webhook host and require the forwarded authority or `Host` value to resolve to the same canonical route. Reject missing, conflicting, or unrecognized names before parsing a Telegram update, never use SNI as application identity or authorization, and keep names and request details out of routine diagnostics.
