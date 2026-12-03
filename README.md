@@ -770,3 +770,7 @@ At the webhook TLS terminator, define a bounded certificate-revocation policy us
 ## Transport check — TLS cipher-suite policy
 
 At the webhook edge, allow only reviewed cipher suites and protocol versions that provide authenticated encryption and supported key exchange. Reject legacy, null, export, or unexpectedly downgraded negotiation before reading a Telegram payload, keep the policy consistent across replicas, and record only the normalized protocol and policy outcome without client or certificate identifiers.
+
+## Transport check — TLS session resumption
+
+At the webhook edge, resume TLS sessions only under the current protocol, cipher, certificate, host, and reviewed ticket-key policy. Bound ticket lifetime and rotation, reject cross-host, expired, malformed, or policy-stale tickets, require normal Telegram request authentication after resumption, and record only a normalized resumed-or-full-handshake outcome without ticket or client identifiers.
