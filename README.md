@@ -762,3 +762,7 @@ At the TLS edge, map Server Name Indication to an allowlisted webhook host and r
 ## Transport check — TLS ALPN negotiation
 
 At the webhook edge, allow only reviewed application protocols advertised through ALPN and route each negotiated protocol to a parser with matching framing rules. Reject absent, unknown, or downgraded negotiation before reading a Telegram payload, never infer application authorization from ALPN, and record only a normalized protocol outcome without request or client identifiers.
+
+## Transport check — certificate revocation status
+
+At the webhook TLS terminator, define a bounded certificate-revocation policy using stapled OCSP or another reviewed mechanism, including explicit behavior for revoked, stale, malformed, missing, and temporarily unavailable status. Reject confirmed revocation, avoid unbounded network checks on the request path, never treat revocation status as application authorization, and keep certificate details out of routine logs.
