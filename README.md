@@ -774,3 +774,7 @@ At the webhook edge, allow only reviewed cipher suites and protocol versions tha
 ## Transport check — TLS session resumption
 
 At the webhook edge, resume TLS sessions only under the current protocol, cipher, certificate, host, and reviewed ticket-key policy. Bound ticket lifetime and rotation, reject cross-host, expired, malformed, or policy-stale tickets, require normal Telegram request authentication after resumption, and record only a normalized resumed-or-full-handshake outcome without ticket or client identifiers.
+
+## Transport check — TLS renegotiation policy
+
+Disable legacy TLS renegotiation and reject unexpected post-handshake attempts at the webhook edge. A connection must retain the protocol, cipher, certificate, host, and authorization context established by its reviewed handshake; require a fresh connection when policy changes, apply bounded timeouts, and record only a normalized rejection outcome without client, certificate, or request identifiers.
