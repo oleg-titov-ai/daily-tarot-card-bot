@@ -766,3 +766,7 @@ At the webhook edge, allow only reviewed application protocols advertised throug
 ## Transport check — certificate revocation status
 
 At the webhook TLS terminator, define a bounded certificate-revocation policy using stapled OCSP or another reviewed mechanism, including explicit behavior for revoked, stale, malformed, missing, and temporarily unavailable status. Reject confirmed revocation, avoid unbounded network checks on the request path, never treat revocation status as application authorization, and keep certificate details out of routine logs.
+
+## Transport check — TLS cipher-suite policy
+
+At the webhook edge, allow only reviewed cipher suites and protocol versions that provide authenticated encryption and supported key exchange. Reject legacy, null, export, or unexpectedly downgraded negotiation before reading a Telegram payload, keep the policy consistent across replicas, and record only the normalized protocol and policy outcome without client or certificate identifiers.
