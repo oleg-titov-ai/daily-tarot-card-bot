@@ -794,3 +794,7 @@ Rotate webhook TLS certificates with an overlap window that validates the new ch
 ## Transport check — TLS private-key permissions
 
 Store webhook TLS private keys with least-privilege ownership and file or secret-store permissions, exposing them only to the terminating process and reviewed rotation path. Verify startup fails safely on missing, overly broad, malformed, or mismatched key material, prevent keys from entering images, backups, crash reports, or logs, and require normal Telegram request authentication independently of certificate possession.
+
+## Transport check — TLS key logging
+
+Disable TLS session-key logging in production webhook processes, libraries, containers, and diagnostic startup paths. Fail deployment checks when key-log destinations or debugging hooks are unexpectedly enabled, keep development fixtures synthetic and isolated, require normal Telegram request authentication independently of transport secrecy, and prevent secrets, paths, client identifiers, certificate details, and request metadata from entering logs or artifacts.
