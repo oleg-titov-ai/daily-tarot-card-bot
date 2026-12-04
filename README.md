@@ -782,3 +782,7 @@ Disable legacy TLS renegotiation and reject unexpected post-handshake attempts a
 ## Transport check — certificate transparency
 
 For publicly trusted webhook certificates, define how the TLS edge verifies required Certificate Transparency evidence during issuance or deployment checks. Reject missing, malformed, untrusted, or policy-stale proofs before activating a certificate, avoid per-request public-log lookups, require normal Telegram request authentication, and keep certificate, log, host, and client identifiers out of routine diagnostics.
+
+## Transport check — TLS compression policy
+
+Disable TLS-level compression at the webhook edge and reject any unexpected attempt to negotiate it. Keep payload compression governed separately by the reviewed HTTP policy, with bounded decompression and size limits; require normal Telegram request authentication regardless of transport settings, and record only a normalized policy outcome without client, certificate, request, or payload identifiers.
