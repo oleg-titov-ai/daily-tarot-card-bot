@@ -786,3 +786,7 @@ For publicly trusted webhook certificates, define how the TLS edge verifies requ
 ## Transport check — TLS compression policy
 
 Disable TLS-level compression at the webhook edge and reject any unexpected attempt to negotiate it. Keep payload compression governed separately by the reviewed HTTP policy, with bounded decompression and size limits; require normal Telegram request authentication regardless of transport settings, and record only a normalized policy outcome without client, certificate, request, or payload identifiers.
+
+## Transport check — certificate rotation
+
+Rotate webhook TLS certificates with an overlap window that validates the new chain, host names, key usage, validity period, revocation status, and deployment consistency before activation. Keep the prior certificate available only for bounded rollback, remove expired material from every replica, require normal Telegram request authentication throughout, and exclude certificate, key, host, client, and request identifiers from routine diagnostics.
