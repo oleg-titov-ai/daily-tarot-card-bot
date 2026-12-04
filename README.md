@@ -790,3 +790,7 @@ Disable TLS-level compression at the webhook edge and reject any unexpected atte
 ## Transport check — certificate rotation
 
 Rotate webhook TLS certificates with an overlap window that validates the new chain, host names, key usage, validity period, revocation status, and deployment consistency before activation. Keep the prior certificate available only for bounded rollback, remove expired material from every replica, require normal Telegram request authentication throughout, and exclude certificate, key, host, client, and request identifiers from routine diagnostics.
+
+## Transport check — TLS private-key permissions
+
+Store webhook TLS private keys with least-privilege ownership and file or secret-store permissions, exposing them only to the terminating process and reviewed rotation path. Verify startup fails safely on missing, overly broad, malformed, or mismatched key material, prevent keys from entering images, backups, crash reports, or logs, and require normal Telegram request authentication independently of certificate possession.
