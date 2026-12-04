@@ -778,3 +778,7 @@ At the webhook edge, resume TLS sessions only under the current protocol, cipher
 ## Transport check — TLS renegotiation policy
 
 Disable legacy TLS renegotiation and reject unexpected post-handshake attempts at the webhook edge. A connection must retain the protocol, cipher, certificate, host, and authorization context established by its reviewed handshake; require a fresh connection when policy changes, apply bounded timeouts, and record only a normalized rejection outcome without client, certificate, or request identifiers.
+
+## Transport check — certificate transparency
+
+For publicly trusted webhook certificates, define how the TLS edge verifies required Certificate Transparency evidence during issuance or deployment checks. Reject missing, malformed, untrusted, or policy-stale proofs before activating a certificate, avoid per-request public-log lookups, require normal Telegram request authentication, and keep certificate, log, host, and client identifiers out of routine diagnostics.
