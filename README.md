@@ -814,3 +814,7 @@ TLS certificate validation must honor permitted and excluded name constraints th
 ## Request charset handling
 
 Accept webhook JSON only when the media type is `application/json` and the payload decodes as strict UTF-8. Reject conflicting, unsupported, or malformed charset declarations before parsing, cap the body size first, and return a bounded client error without echoing payload bytes. Character-decoding failures must not trigger retries that bypass Telegram request authentication or duplicate a reading.
+
+## Response header injection prevention
+
+Construct response status, headers, redirects, and diagnostic identifiers only from fixed application values or strictly validated tokens. Reject carriage returns, line feeds, and other control characters before any value reaches an HTTP header, and never reflect Telegram payload text in header fields. A validation failure should return a bounded error without changing reading state or triggering duplicate delivery.
