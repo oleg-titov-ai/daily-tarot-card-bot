@@ -810,3 +810,7 @@ Keep TLS post-handshake client authentication disabled unless a deployment has a
 ## Certificate name-constraints validation
 
 TLS certificate validation must honor permitted and excluded name constraints throughout the verified chain, including constraints applied by private or enterprise roots. Reject a chain when the Telegram webhook hostname falls outside the allowed namespace, and record only a bounded validation category. Do not bypass this check through alternate hostnames, proxy routing, or cached sessions.
+
+## Request charset handling
+
+Accept webhook JSON only when the media type is `application/json` and the payload decodes as strict UTF-8. Reject conflicting, unsupported, or malformed charset declarations before parsing, cap the body size first, and return a bounded client error without echoing payload bytes. Character-decoding failures must not trigger retries that bypass Telegram request authentication or duplicate a reading.
