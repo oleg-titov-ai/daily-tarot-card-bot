@@ -806,3 +806,7 @@ Validate that the webhook TLS deployment presents the leaf certificate first, fo
 ## Post-handshake TLS authentication
 
 Keep TLS post-handshake client authentication disabled unless a deployment has an explicitly reviewed need for it. Unexpected post-handshake `CertificateRequest` messages should terminate the connection with a bounded diagnostic, and certificate renegotiation must never substitute for Telegram request authentication. This keeps the transport policy predictable across proxies and hosting providers.
+
+## Certificate name-constraints validation
+
+TLS certificate validation must honor permitted and excluded name constraints throughout the verified chain, including constraints applied by private or enterprise roots. Reject a chain when the Telegram webhook hostname falls outside the allowed namespace, and record only a bounded validation category. Do not bypass this check through alternate hostnames, proxy routing, or cached sessions.
