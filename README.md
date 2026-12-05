@@ -798,3 +798,7 @@ Store webhook TLS private keys with least-privilege ownership and file or secret
 ## Transport check — TLS key logging
 
 Disable TLS session-key logging in production webhook processes, libraries, containers, and diagnostic startup paths. Fail deployment checks when key-log destinations or debugging hooks are unexpectedly enabled, keep development fixtures synthetic and isolated, require normal Telegram request authentication independently of transport secrecy, and prevent secrets, paths, client identifiers, certificate details, and request metadata from entering logs or artifacts.
+
+## Transport check — certificate-chain order
+
+Validate that the webhook TLS deployment presents the leaf certificate first, followed by the required intermediate certificates without duplicates, unrelated roots, loops, or missing issuers. Check host names, key usage, validity, signatures, and trust path before activation, keep rollback bounded, require normal Telegram request authentication, and exclude certificate, host, client, and request identifiers from routine diagnostics.
