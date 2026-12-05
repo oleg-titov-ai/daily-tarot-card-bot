@@ -802,3 +802,7 @@ Disable TLS session-key logging in production webhook processes, libraries, cont
 ## Transport check — certificate-chain order
 
 Validate that the webhook TLS deployment presents the leaf certificate first, followed by the required intermediate certificates without duplicates, unrelated roots, loops, or missing issuers. Check host names, key usage, validity, signatures, and trust path before activation, keep rollback bounded, require normal Telegram request authentication, and exclude certificate, host, client, and request identifiers from routine diagnostics.
+
+## Post-handshake TLS authentication
+
+Keep TLS post-handshake client authentication disabled unless a deployment has an explicitly reviewed need for it. Unexpected post-handshake `CertificateRequest` messages should terminate the connection with a bounded diagnostic, and certificate renegotiation must never substitute for Telegram request authentication. This keeps the transport policy predictable across proxies and hosting providers.
