@@ -818,3 +818,7 @@ Accept webhook JSON only when the media type is `application/json` and the paylo
 ## Response header injection prevention
 
 Construct response status, headers, redirects, and diagnostic identifiers only from fixed application values or strictly validated tokens. Reject carriage returns, line feeds, and other control characters before any value reaches an HTTP header, and never reflect Telegram payload text in header fields. A validation failure should return a bounded error without changing reading state or triggering duplicate delivery.
+
+## HTTP trailer policy
+
+Reject HTTP trailer fields by default on webhook requests unless a specific deployment has an explicit, reviewed need for an allowlisted field. Do not let trailers override content length, transfer metadata, authentication headers, host information, or any value already processed from the header block. Unexpected trailers should produce a bounded client error without parsing the body twice or changing reading state.
