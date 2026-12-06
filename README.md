@@ -822,3 +822,7 @@ Construct response status, headers, redirects, and diagnostic identifiers only f
 ## HTTP trailer policy
 
 Reject HTTP trailer fields by default on webhook requests unless a specific deployment has an explicit, reviewed need for an allowlisted field. Do not let trailers override content length, transfer metadata, authentication headers, host information, or any value already processed from the header block. Unexpected trailers should produce a bounded client error without parsing the body twice or changing reading state.
+
+## Response MIME-sniffing prevention
+
+Return explicit media types for every webhook response and include `X-Content-Type-Options: nosniff` on any response that might pass through a browser-facing proxy. Keep error bodies plain, bounded, and free of reflected Telegram content, and never rely on content sniffing to choose a parser. Header generation must use fixed application values so malformed input cannot change response interpretation.
