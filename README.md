@@ -830,3 +830,7 @@ Return explicit media types for every webhook response and include `X-Content-Ty
 ## TRACE and CONNECT method policy
 
 Reject HTTP `TRACE` and `CONNECT` at the outermost proxy and application boundary, including alternate casing or method-override attempts. Do not echo request headers or establish tunnels, and return a bounded method error without parsing the webhook body. Rejected methods must not reach Telegram authentication, create a reading, or influence retry and delivery state.
+
+## Response-header disclosure
+
+Keep webhook response headers minimal and generated from fixed application configuration. Avoid detailed `Server`, framework, runtime, internal host, or build-path values; let the trusted edge generate standards-required transport metadata such as `Date` where practical. Diagnostic correlation IDs should be opaque and bounded, and must not encode Telegram identifiers, reading content, timestamps precise enough for tracking, or secrets.
