@@ -826,3 +826,7 @@ Reject HTTP trailer fields by default on webhook requests unless a specific depl
 ## Response MIME-sniffing prevention
 
 Return explicit media types for every webhook response and include `X-Content-Type-Options: nosniff` on any response that might pass through a browser-facing proxy. Keep error bodies plain, bounded, and free of reflected Telegram content, and never rely on content sniffing to choose a parser. Header generation must use fixed application values so malformed input cannot change response interpretation.
+
+## TRACE and CONNECT method policy
+
+Reject HTTP `TRACE` and `CONNECT` at the outermost proxy and application boundary, including alternate casing or method-override attempts. Do not echo request headers or establish tunnels, and return a bounded method error without parsing the webhook body. Rejected methods must not reach Telegram authentication, create a reading, or influence retry and delivery state.
