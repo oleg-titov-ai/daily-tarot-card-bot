@@ -834,3 +834,7 @@ Reject HTTP `TRACE` and `CONNECT` at the outermost proxy and application boundar
 ## Response-header disclosure
 
 Keep webhook response headers minimal and generated from fixed application configuration. Avoid detailed `Server`, framework, runtime, internal host, or build-path values; let the trusted edge generate standards-required transport metadata such as `Date` where practical. Diagnostic correlation IDs should be opaque and bounded, and must not encode Telegram identifiers, reading content, timestamps precise enough for tracking, or secrets.
+
+## HTTP request-smuggling prevention
+
+Configure the edge proxy and application server to agree on a single request-framing policy. Reject requests containing conflicting or repeated `Content-Length`, ambiguous `Transfer-Encoding`, obsolete line folding, or TE/CL combinations before Telegram authentication or body parsing. Close the affected connection with a bounded error and never reuse leftover bytes for a second webhook request.
