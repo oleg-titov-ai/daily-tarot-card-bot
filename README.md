@@ -850,3 +850,7 @@ Telegram webhook endpoints are server-to-server interfaces and should not enable
 ## Webhook content-digest handling
 
 Do not require a `Content-Digest` header from Telegram unless the delivery contract explicitly introduces one. If a trusted proxy adds a digest, verify the supported algorithm over the exact received representation before parsing, reject malformed or duplicate digest fields with a bounded response, and avoid logging body-derived values. Digest validation supplements transport and Telegram authentication; it must never create or replay a reading on its own.
+
+## Misdirected-request handling
+
+If the webhook host or TLS routing context does not match the configured public endpoint, return a bounded `421 Misdirected Request` response before reading or parsing the Telegram payload. Do not redirect the request, retry it internally, or reveal alternate hostnames, certificates, tokens, or routing details. Host validation supplements Telegram authentication and must not create, advance, or replay a reading.
