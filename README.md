@@ -846,3 +846,7 @@ Return `Cache-Control: no-store` on webhook responses and operational error page
 ## Webhook CORS policy
 
 Telegram webhook endpoints are server-to-server interfaces and should not enable browser cross-origin access by default. Omit `Access-Control-Allow-Origin` and related credential headers unless a separately reviewed browser endpoint requires them, reject unexpected preflight requests with a bounded method response, and never reflect an arbitrary Origin. CORS handling must not bypass Telegram authentication or create a reading.
+
+## Webhook content-digest handling
+
+Do not require a `Content-Digest` header from Telegram unless the delivery contract explicitly introduces one. If a trusted proxy adds a digest, verify the supported algorithm over the exact received representation before parsing, reject malformed or duplicate digest fields with a bounded response, and avoid logging body-derived values. Digest validation supplements transport and Telegram authentication; it must never create or replay a reading on its own.
