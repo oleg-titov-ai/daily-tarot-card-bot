@@ -854,3 +854,7 @@ Do not require a `Content-Digest` header from Telegram unless the delivery contr
 ## Misdirected-request handling
 
 If the webhook host or TLS routing context does not match the configured public endpoint, return a bounded `421 Misdirected Request` response before reading or parsing the Telegram payload. Do not redirect the request, retry it internally, or reveal alternate hostnames, certificates, tokens, or routing details. Host validation supplements Telegram authentication and must not create, advance, or replay a reading.
+
+## Early-data rejection
+
+Reject webhook requests received as TLS early data with `425 Too Early` unless the complete delivery path explicitly guarantees replay-safe processing. Do not parse the Telegram payload, reserve a reading, or write idempotency state before the request is replayed over a confirmed connection. Keep the response bounded and free of tokens, request contents, routing details, or alternate endpoints.
