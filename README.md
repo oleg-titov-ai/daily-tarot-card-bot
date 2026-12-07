@@ -838,3 +838,7 @@ Keep webhook response headers minimal and generated from fixed application confi
 ## HTTP request-smuggling prevention
 
 Configure the edge proxy and application server to agree on a single request-framing policy. Reject requests containing conflicting or repeated `Content-Length`, ambiguous `Transfer-Encoding`, obsolete line folding, or TE/CL combinations before Telegram authentication or body parsing. Close the affected connection with a bounded error and never reuse leftover bytes for a second webhook request.
+
+## Webhook response caching policy
+
+Return `Cache-Control: no-store` on webhook responses and operational error pages so intermediaries do not retain acknowledgements, diagnostics, or timing-dependent results. Avoid validators and cache keys derived from Telegram identifiers or reading content, and keep any legacy `Pragma` handling consistent at the edge. Caching behavior must never suppress a required retry or replay a prior response to a different request.
