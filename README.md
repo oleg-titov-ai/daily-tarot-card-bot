@@ -842,3 +842,7 @@ Configure the edge proxy and application server to agree on a single request-fra
 ## Webhook response caching policy
 
 Return `Cache-Control: no-store` on webhook responses and operational error pages so intermediaries do not retain acknowledgements, diagnostics, or timing-dependent results. Avoid validators and cache keys derived from Telegram identifiers or reading content, and keep any legacy `Pragma` handling consistent at the edge. Caching behavior must never suppress a required retry or replay a prior response to a different request.
+
+## Webhook CORS policy
+
+Telegram webhook endpoints are server-to-server interfaces and should not enable browser cross-origin access by default. Omit `Access-Control-Allow-Origin` and related credential headers unless a separately reviewed browser endpoint requires them, reject unexpected preflight requests with a bounded method response, and never reflect an arbitrary Origin. CORS handling must not bypass Telegram authentication or create a reading.
