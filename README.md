@@ -870,3 +870,7 @@ Webhook responses should not advertise `Accept-CH`, `Critical-CH`, or related br
 ## Proxy-Status handling
 
 Treat `Proxy-Status` as untrusted diagnostic metadata rather than an authentication, routing, or retry signal. Strip or replace inbound values at the trusted edge, emit only bounded internal error classes when operationally needed, and avoid exposing proxy names, IP addresses, tokens, or upstream topology. Proxy diagnostics must never reserve, create, advance, or replay a reading.
+
+## Content-Location policy
+
+Webhook responses should omit `Content-Location` because delivery acknowledgements do not represent retrievable reading resources. Ignore inbound values for authentication, routing, cache keys, and idempotency, and never expose an internal reading URL, user identifier, token, or alternate webhook endpoint through this header. Header handling must not reserve, create, advance, or replay a reading.
