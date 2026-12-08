@@ -858,3 +858,7 @@ If the webhook host or TLS routing context does not match the configured public 
 ## Early-data rejection
 
 Reject webhook requests received as TLS early data with `425 Too Early` unless the complete delivery path explicitly guarantees replay-safe processing. Do not parse the Telegram payload, reserve a reading, or write idempotency state before the request is replayed over a confirmed connection. Keep the response bounded and free of tokens, request contents, routing details, or alternate endpoints.
+
+## Informational-response handling
+
+The webhook service should not emit `103 Early Hints` or other unsolicited informational responses before authenticating and processing a Telegram request. Proxies must ignore upstream hint metadata for application state and must not preload alternate endpoints, assets, or user-specific resources from webhook traffic. Only the final response may affect delivery acknowledgement, and no informational response may reserve, create, or replay a reading.
