@@ -866,3 +866,7 @@ The webhook service should not emit `103 Early Hints` or other unsolicited infor
 ## Client-Hints policy
 
 Webhook responses should not advertise `Accept-CH`, `Critical-CH`, or related browser Client Hints because Telegram delivery is a server-to-server flow. Ignore unsolicited hint headers for authentication, routing, personalization, and idempotency, and avoid varying caches or logs on device-derived values. A hint must never reserve, create, advance, or replay a reading.
+
+## Proxy-Status handling
+
+Treat `Proxy-Status` as untrusted diagnostic metadata rather than an authentication, routing, or retry signal. Strip or replace inbound values at the trusted edge, emit only bounded internal error classes when operationally needed, and avoid exposing proxy names, IP addresses, tokens, or upstream topology. Proxy diagnostics must never reserve, create, advance, or replay a reading.
