@@ -862,3 +862,7 @@ Reject webhook requests received as TLS early data with `425 Too Early` unless t
 ## Informational-response handling
 
 The webhook service should not emit `103 Early Hints` or other unsolicited informational responses before authenticating and processing a Telegram request. Proxies must ignore upstream hint metadata for application state and must not preload alternate endpoints, assets, or user-specific resources from webhook traffic. Only the final response may affect delivery acknowledgement, and no informational response may reserve, create, or replay a reading.
+
+## Client-Hints policy
+
+Webhook responses should not advertise `Accept-CH`, `Critical-CH`, or related browser Client Hints because Telegram delivery is a server-to-server flow. Ignore unsolicited hint headers for authentication, routing, personalization, and idempotency, and avoid varying caches or logs on device-derived values. A hint must never reserve, create, advance, or replay a reading.
