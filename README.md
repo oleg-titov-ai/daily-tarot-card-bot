@@ -886,3 +886,7 @@ Webhook responses should omit `Server-Timing` by default because granular proces
 ## Age-header handling
 
 Webhook acknowledgements should not rely on or emit an `Age` header because authenticated Telegram deliveries are not reusable cached representations. Strip untrusted inbound values at the edge, and treat any unexpected response age as a cache-configuration fault rather than evidence of successful processing. Age metadata must not affect authentication, idempotency, retries, or the creation and replay of readings.
+
+## Trailer-header policy
+
+Webhook requests and responses should not use HTTP trailer fields unless the entire trusted delivery path explicitly supports an allowlisted diagnostic use. Reject forbidden or security-sensitive trailer names, do not move authentication or digest decisions into late trailers, and cap declaration and value sizes before reading the body. Trailers must not alter idempotency, reserve a reading, or trigger creation after the main message has been processed.
