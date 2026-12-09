@@ -882,3 +882,7 @@ Emit `Retry-After` only for intentional, bounded service throttling and prefer a
 ## Server-Timing policy
 
 Webhook responses should omit `Server-Timing` by default because granular processing durations can reveal internal stages and load. If aggregate timing is required for controlled diagnostics, expose only coarse, allowlisted metric names at the trusted edge and never include reading IDs, tokens, queue depths, hostnames, or user-derived values. Timing metadata must not affect authentication, idempotency, retries, or reading creation.
+
+## Age-header handling
+
+Webhook acknowledgements should not rely on or emit an `Age` header because authenticated Telegram deliveries are not reusable cached representations. Strip untrusted inbound values at the edge, and treat any unexpected response age as a cache-configuration fault rather than evidence of successful processing. Age metadata must not affect authentication, idempotency, retries, or the creation and replay of readings.
