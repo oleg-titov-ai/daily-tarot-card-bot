@@ -874,3 +874,7 @@ Treat `Proxy-Status` as untrusted diagnostic metadata rather than an authenticat
 ## Content-Location policy
 
 Webhook responses should omit `Content-Location` because delivery acknowledgements do not represent retrievable reading resources. Ignore inbound values for authentication, routing, cache keys, and idempotency, and never expose an internal reading URL, user identifier, token, or alternate webhook endpoint through this header. Header handling must not reserve, create, advance, or replay a reading.
+
+## Retry-After validation
+
+Emit `Retry-After` only for intentional, bounded service throttling and prefer a validated delay value over an untrusted forwarded header. Clamp delays to the documented retry window, avoid absolute dates when clock skew would be ambiguous, and never include queue depth, internal timing, tokens, or request details. A retry response must not reserve, create, advance, or replay a reading before Telegram retries.
