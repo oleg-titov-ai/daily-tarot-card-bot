@@ -890,3 +890,7 @@ Webhook acknowledgements should not rely on or emit an `Age` header because auth
 ## Trailer-header policy
 
 Webhook requests and responses should not use HTTP trailer fields unless the entire trusted delivery path explicitly supports an allowlisted diagnostic use. Reject forbidden or security-sensitive trailer names, do not move authentication or digest decisions into late trailers, and cap declaration and value sizes before reading the body. Trailers must not alter idempotency, reserve a reading, or trigger creation after the main message has been processed.
+
+## Warning-header handling
+
+Webhook requests and acknowledgements should not rely on the deprecated HTTP `Warning` header for authentication, freshness, retry, or cache decisions. Strip untrusted inbound values at the edge and express controlled operational status through documented response codes and bounded internal telemetry instead. Warning metadata must not expose hostnames, tokens, reading identifiers, or trigger creation, advancement, or replay.
