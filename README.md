@@ -878,3 +878,7 @@ Webhook responses should omit `Content-Location` because delivery acknowledgemen
 ## Retry-After validation
 
 Emit `Retry-After` only for intentional, bounded service throttling and prefer a validated delay value over an untrusted forwarded header. Clamp delays to the documented retry window, avoid absolute dates when clock skew would be ambiguous, and never include queue depth, internal timing, tokens, or request details. A retry response must not reserve, create, advance, or replay a reading before Telegram retries.
+
+## Server-Timing policy
+
+Webhook responses should omit `Server-Timing` by default because granular processing durations can reveal internal stages and load. If aggregate timing is required for controlled diagnostics, expose only coarse, allowlisted metric names at the trusted edge and never include reading IDs, tokens, queue depths, hostnames, or user-derived values. Timing metadata must not affect authentication, idempotency, retries, or reading creation.
