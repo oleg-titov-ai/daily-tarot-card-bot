@@ -906,3 +906,7 @@ Webhook responses should omit `Alt-Svc` unless an alternate service is deliberat
 ## Network Error Logging policy
 
 Webhook and bot-facing responses should omit `NEL`, `Report-To`, and `Reporting-Endpoints` unless a reviewed diagnostics service is deliberately enabled. Never send subscriber identifiers, message contents, callback tokens, or request bodies to a reporting collector, and keep delivery behavior independent of reporting success. If enabled later, use a same-owner endpoint, short retention, bounded sampling, a documented rollback path, and synthetic verification traffic only.
+
+## Cross-domain policy header
+
+Public bot and webhook responses should send `X-Permitted-Cross-Domain-Policies: none` where the hosting stack supports it. Do not publish a permissive legacy cross-domain policy file or let such a file influence webhook authentication, callback routing, replay protection, or card delivery. If a reviewed legacy integration is ever required, document its exact scope, owner, expiry, rollback path, and synthetic verification cases.
