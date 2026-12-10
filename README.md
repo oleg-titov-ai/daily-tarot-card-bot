@@ -910,3 +910,7 @@ Webhook and bot-facing responses should omit `NEL`, `Report-To`, and `Reporting-
 ## Cross-domain policy header
 
 Public bot and webhook responses should send `X-Permitted-Cross-Domain-Policies: none` where the hosting stack supports it. Do not publish a permissive legacy cross-domain policy file or let such a file influence webhook authentication, callback routing, replay protection, or card delivery. If a reviewed legacy integration is ever required, document its exact scope, owner, expiry, rollback path, and synthetic verification cases.
+
+## Cache-Status policy
+
+Treat `Cache-Status` as optional infrastructure diagnostics rather than an authorization or delivery signal. If emitted, keep entries bounded and free of subscriber identifiers, callback tokens, message content, internal hostnames, or cache-key material, and never vary tarot-card selection or idempotency behavior from the header. Synthetic verification should confirm that missing, repeated, and intermediary-added values do not affect webhook processing.
