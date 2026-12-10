@@ -898,3 +898,7 @@ Webhook requests and acknowledgements should not rely on the deprecated HTTP `Wa
 ## Via-header handling
 
 Treat inbound HTTP `Via` values as untrusted transport metadata rather than authentication, client identity, or routing authority. Replace or strip them at trusted boundaries, emit only the minimum pseudonymous hop information required for controlled diagnostics, and avoid revealing internal hostnames, products, or topology. Via metadata must not affect idempotency, retries, or the creation, advancement, and replay of readings.
+
+## Alt-Svc policy
+
+Webhook responses should omit `Alt-Svc` unless an alternate service is deliberately configured and reviewed. Ignore inbound `Alt-Svc` values, never derive callback hosts, ports, or protocols from them, and keep authentication, replay protection, idempotency, and card delivery bound to the configured endpoint. If alternate routing is enabled later, document its lifetime, rollback path, and synthetic verification cases without logging subscriber data.
