@@ -902,3 +902,7 @@ Treat inbound HTTP `Via` values as untrusted transport metadata rather than auth
 ## Alt-Svc policy
 
 Webhook responses should omit `Alt-Svc` unless an alternate service is deliberately configured and reviewed. Ignore inbound `Alt-Svc` values, never derive callback hosts, ports, or protocols from them, and keep authentication, replay protection, idempotency, and card delivery bound to the configured endpoint. If alternate routing is enabled later, document its lifetime, rollback path, and synthetic verification cases without logging subscriber data.
+
+## Network Error Logging policy
+
+Webhook and bot-facing responses should omit `NEL`, `Report-To`, and `Reporting-Endpoints` unless a reviewed diagnostics service is deliberately enabled. Never send subscriber identifiers, message contents, callback tokens, or request bodies to a reporting collector, and keep delivery behavior independent of reporting success. If enabled later, use a same-owner endpoint, short retention, bounded sampling, a documented rollback path, and synthetic verification traffic only.
