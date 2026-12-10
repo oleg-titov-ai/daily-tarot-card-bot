@@ -894,3 +894,7 @@ Webhook requests and responses should not use HTTP trailer fields unless the ent
 ## Warning-header handling
 
 Webhook requests and acknowledgements should not rely on the deprecated HTTP `Warning` header for authentication, freshness, retry, or cache decisions. Strip untrusted inbound values at the edge and express controlled operational status through documented response codes and bounded internal telemetry instead. Warning metadata must not expose hostnames, tokens, reading identifiers, or trigger creation, advancement, or replay.
+
+## Via-header handling
+
+Treat inbound HTTP `Via` values as untrusted transport metadata rather than authentication, client identity, or routing authority. Replace or strip them at trusted boundaries, emit only the minimum pseudonymous hop information required for controlled diagnostics, and avoid revealing internal hostnames, products, or topology. Via metadata must not affect idempotency, retries, or the creation, advancement, and replay of readings.
