@@ -914,3 +914,7 @@ Public bot and webhook responses should send `X-Permitted-Cross-Domain-Policies:
 ## Cache-Status policy
 
 Treat `Cache-Status` as optional infrastructure diagnostics rather than an authorization or delivery signal. If emitted, keep entries bounded and free of subscriber identifiers, callback tokens, message content, internal hostnames, or cache-key material, and never vary tarot-card selection or idempotency behavior from the header. Synthetic verification should confirm that missing, repeated, and intermediary-added values do not affect webhook processing.
+
+## HTTP Priority policy
+
+Treat inbound `Priority` values as transport hints only; they must not affect webhook authentication, replay protection, idempotency, card selection, or subscriber ordering. If the service emits a priority hint, use a small reviewed set for response delivery and never encode subscriber status, message content, callback tokens, or internal queue state in the header. Missing, malformed, repeated, and intermediary-rewritten values should be covered by synthetic tests.
