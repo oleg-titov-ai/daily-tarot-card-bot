@@ -922,3 +922,7 @@ Treat inbound `Priority` values as transport hints only; they must not affect we
 ## Sec-Purpose request policy
 
 Treat `Sec-Purpose` and legacy `Purpose` values as navigation hints only, never as authorization, replay, or subscriber identity signals. Prefetch, preview, or speculative requests must not trigger card delivery, consume a daily draw, mutate idempotency state, or enqueue notifications. Missing, malformed, repeated, and intermediary-rewritten values should follow the same authenticated webhook path, with synthetic tests that contain no subscriber data.
+
+## Content-Disposition policy
+
+Webhook acknowledgments and ordinary bot-facing responses should not use `Content-Disposition: attachment`. If a reviewed export endpoint is added, use a fixed safe disposition, a generated non-personal filename, explicit media type, and length limits without reflecting query values, subscriber names, card text, or callback data into header parameters. Missing, malformed, duplicated, and encoded filename values should be covered with synthetic tests and must not affect card delivery.
