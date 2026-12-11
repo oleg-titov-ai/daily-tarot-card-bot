@@ -918,3 +918,7 @@ Treat `Cache-Status` as optional infrastructure diagnostics rather than an autho
 ## HTTP Priority policy
 
 Treat inbound `Priority` values as transport hints only; they must not affect webhook authentication, replay protection, idempotency, card selection, or subscriber ordering. If the service emits a priority hint, use a small reviewed set for response delivery and never encode subscriber status, message content, callback tokens, or internal queue state in the header. Missing, malformed, repeated, and intermediary-rewritten values should be covered by synthetic tests.
+
+## Sec-Purpose request policy
+
+Treat `Sec-Purpose` and legacy `Purpose` values as navigation hints only, never as authorization, replay, or subscriber identity signals. Prefetch, preview, or speculative requests must not trigger card delivery, consume a daily draw, mutate idempotency state, or enqueue notifications. Missing, malformed, repeated, and intermediary-rewritten values should follow the same authenticated webhook path, with synthetic tests that contain no subscriber data.
