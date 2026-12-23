@@ -4,7 +4,7 @@ Use this note when preparing a public demo of the repository.
 
 ## Demo Goals
 
-- Show the user journey clearly.
+- Use the [Telegram message examples](../bot/telegram-message-examples.md) to show subscription, a daily card, and unsubscribe behavior. For a live walkthrough, use an isolated test recipient and keep the entertainment disclaimer visible.
 - Explain the automation flow.
 - Keep scheduling behavior understandable.
 - Use demo values only.
