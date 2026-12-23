@@ -17,8 +17,8 @@ Use this checklist to configure the bot safely.
 
 - [ ] Create PostgreSQL database.
 - [ ] Run `sql/001_schema.sql`.
-- [ ] Load demo cards from `sql/002_demo_data.sql`.
-- [ ] Verify active users and active cards before enabling the schedule.
+- [ ] Load demo cards from `sql/002_demo_data.sql` only in an isolated demo database.
+- [ ] Before enabling any schedule, verify the active recipient list and active cards. For demo runs, use only intended test users and the demo card dataset.
 
 ---
 
