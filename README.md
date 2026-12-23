@@ -124,7 +124,7 @@ daily-tarot-card-bot/
 
 1. Create a Telegram bot.
 2. Create PostgreSQL database.
-3. Run SQL schema.
+3. Run [`sql/001_schema.sql`](sql/001_schema.sql). Load [`sql/002_demo_data.sql`](sql/002_demo_data.sql) only in an isolated demo database; verify the active demo cards before testing delivery.
 4. Import the n8n workflow locally.
 5. Configure Telegram credentials locally.
 6. Configure the schedule trigger.
