@@ -79,4 +79,4 @@ The bot sends:
 
 ### Delivery History
 
-The system stores delivery history to avoid duplicate daily messages and to show past cards if needed.
+The [demo schema](../sql/001_schema.sql) defines `tarot_daily_deliveries` with a unique `(subscriber_id, delivery_date)` key. This prevents duplicate history rows for a subscriber on a date, but does not by itself prevent duplicate Telegram sends. Before deployment, coordinate delivery attempts around the same local-date key and verify the retry behavior in an isolated demo.
