@@ -65,6 +65,7 @@ Prepare Telegram Photo Payload
 Send Daily Card
 ```
 
+Before enabling a demo schedule, use the [delivery test checklist](../docs/setup-checklist.md#5-delivery-test) to verify duplicate protection and delivery history with synthetic subscribers. The simplified node list above does not establish that retries are idempotent or that failed sends are persisted.
 ---
 
 ## Prompt Used For Card Meaning
