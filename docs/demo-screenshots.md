@@ -1,6 +1,6 @@
 # Demo Screenshots
 
-This file is a placeholder for future demo screenshots.
+This guide lists the existing [README](../README.md) images and suggested future captures. The file inventory does not imply the screenshots have passed a privacy review.
 
 Recommended screenshots:
 
@@ -21,13 +21,18 @@ Put screenshots here:
 docs/screenshots/
 ```
 
-Suggested file names:
+Current tracked images:
 
 ```text
-docs/screenshots/01-telegram-subscribe.png
-docs/screenshots/02-daily-card-message.png
-docs/screenshots/03-n8n-workflow.png
-docs/screenshots/04-postgresql-subscribers.png
+docs/screenshots/01-daily-card-message.png
+docs/screenshots/02-n8n-workflow.png
+docs/screenshots/03-postgresql-subscribers.png
+```
+
+Suggested future captures (not yet present; do not overwrite existing README images):
+
+```text
+docs/screenshots/04-telegram-subscribe.png
 docs/screenshots/05-postgresql-deliveries.png
 docs/screenshots/06-card-image-url.png
 ```
