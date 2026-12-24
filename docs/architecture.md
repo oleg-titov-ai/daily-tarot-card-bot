@@ -1,6 +1,6 @@
 # 🧩 Architecture
 
-Daily Tarot Card Bot is built around a scheduled delivery flow.
+Daily Tarot Card Bot's reference architecture is built around subscription and scheduled delivery. The [n8n workflow notes](../n8n/workflow-notes.md) describe the public demo node sequence and reflection prompt; the diagram below is the intended delivery flow, not a completed end-to-end verification.
 
 ---
 
