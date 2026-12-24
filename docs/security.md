@@ -42,7 +42,7 @@ CHANGE_ME_LOCALLY
 Safe to publish:
 
 - demo tarot cards;
-- public card image URLs;
+- card image URLs with verified public-use rights (public accessibility alone does not establish permission to redistribute an image);
 - fake users;
 - fake delivery history;
 - placeholder webhook URLs;
