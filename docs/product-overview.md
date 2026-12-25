@@ -2,11 +2,13 @@
 
 ## What the Bot Does
 
-Daily Tarot Card Bot is a scheduled Telegram experience that sends one random tarot card every morning together with an image, a short meaning, and a reflection prompt.
+Daily Tarot Card Bot is designed as a scheduled Telegram experience that sends one random tarot card every morning together with an image, a short meaning, and a reflection prompt.
 
 The project is positioned as an entertainment and self-reflection product, not as a professional advisory service.
 
 ## User Journey
+
+The diagram describes the intended flow. The [public n8n placeholder](../n8n/workflow-placeholder.json) is inactive and has no node connections; the demo SQL defines subscriber, card, and delivery-history tables. A configured local workflow and delivery tests are still required to demonstrate the complete sequence.
 
 ```text
 User subscribes
@@ -24,7 +26,7 @@ Telegram message is delivered
 delivery result is logged
 ```
 
-## Core Modules
+## Intended Core Modules
 
 - Telegram subscription flow;
 - PostgreSQL subscriber storage;
