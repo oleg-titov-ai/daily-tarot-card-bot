@@ -24,10 +24,10 @@ Use this checklist to configure the bot safely.
 
 ## 3. n8n Workflow
 
-- [ ] Import workflow locally.
+- [ ] Import the inactive [workflow scaffold](../n8n/workflow-placeholder.json) locally; it lists nodes but has no connections.
 - [ ] Configure Telegram credentials locally.
 - [ ] Configure PostgreSQL credentials locally.
-- [ ] Set daily schedule trigger.
+- [ ] Connect the subscription and daily delivery branches, then test them manually against the isolated demo database and intended test recipients before activating the daily schedule.
 - [ ] Verify the workflow timezone before enabling the schedule.
 - [ ] Confirm only one active schedule trigger can send the daily batch.
 - [ ] Confirm the schedule can be disabled without deleting workflow configuration.
