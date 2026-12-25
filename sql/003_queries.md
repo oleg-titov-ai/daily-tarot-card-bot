@@ -1,6 +1,6 @@
 # Useful SQL Queries
 
-Useful queries for local testing.
+Useful queries for local testing against the isolated demo schema and [`002_demo_data.sql`](002_demo_data.sql) fixtures. Do not publish live subscriber identifiers or message histories.
 
 ---
 
@@ -59,6 +59,8 @@ ORDER BY d.created_at DESC;
 
 ## Save Demo Delivery
 
+This creates a synthetic history row only; it does not send a Telegram message. The unique subscriber/date key makes repeated inserts for the same demo subscriber and database date a no-op. `CURRENT_DATE` follows the database session timezone; compare it with the intended workflow timezone before testing a daily schedule.
+
 ```sql
 INSERT INTO tarot_daily_deliveries (
     subscriber_id,
@@ -76,6 +78,8 @@ SELECT
 FROM tarot_subscribers s
 CROSS JOIN tarot_cards c
 WHERE s.chat_id = 'DEMO_CHAT_ID'
+  AND s.is_active = TRUE
+  AND c.is_active = TRUE
 ORDER BY random()
 LIMIT 1
 ON CONFLICT (subscriber_id, delivery_date) DO NOTHING;
@@ -84,6 +88,8 @@ ON CONFLICT (subscriber_id, delivery_date) DO NOTHING;
 ---
 
 ## Disable Subscriber
+
+Run this only for the synthetic demo subscriber. It changes the active flag but does not erase existing delivery history.
 
 ```sql
 UPDATE tarot_subscribers
