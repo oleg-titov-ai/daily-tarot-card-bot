@@ -78,6 +78,8 @@ Inspect image metadata and filenames before publication so local usernames or cr
 
 Confirm demo timestamps are clearly synthetic or generic and do not reveal actual subscriber activity windows.
 
+The [demo schema](../sql/001_schema.sql) allows free-text `caption` and `error_message` in delivery history. Treat both as potentially sensitive in a connected deployment: review them separately from user IDs and dates, and use synthetic errors for public examples. For the current portfolio revision, publish the sanitized [workflow placeholder](../n8n/workflow-placeholder.json), not runtime execution snapshots, pinned input data, or provider error responses.
+
 Confirm replacement card images are reviewed for embedded metadata before they are added to portfolio screenshots.
 
 Confirm portfolio asset bundles contain only the card images referenced by the documented demo dataset.
