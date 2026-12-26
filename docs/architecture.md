@@ -26,9 +26,9 @@ Save Delivery History
 
 ### Schedule Trigger
 
-Runs every morning at a configured time.
+The intended schedule runs every morning at a configured time. The inactive [workflow placeholder](../n8n/workflow-placeholder.json) specifies hour 8 but no explicit workflow timezone. Verify the effective timezone before enabling a connected scheduler.
 
-Example:
+Illustrative target schedule (not the checked-in trigger setting):
 
 ```text
 09:00 Europe/Amsterdam
@@ -59,9 +59,7 @@ Public demo data should contain only example cards and public image URLs.
 
 ### Random Card Selection
 
-The workflow chooses one random card per user per day.
-
-The same card may appear again on another day.
+The intended workflow chooses one random card per user per day; the same card may appear again on another day. The checked-in `Random Tarot Card` node currently picks from four hard-coded card names and returns only a `card` field. It does not query the active-card table, preserve recipient context, or persist the selection. Those behaviors require implementation and demo verification before scheduling.
 
 ---
 
