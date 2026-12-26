@@ -65,7 +65,8 @@ Prepare Telegram Photo Payload
 Send Daily Card
 ```
 
-Before enabling a demo schedule, use the [delivery test checklist](../docs/setup-checklist.md#5-delivery-test) to verify duplicate protection and delivery history with synthetic subscribers. The simplified node list above does not establish that retries are idempotent or that failed sends are persisted.
+Before enabling a demo schedule, use the [delivery test checklist](../docs/setup-checklist.md#5-delivery-test) to verify duplicate protection and delivery history with synthetic subscribers. The [demo schema](../sql/001_schema.sql) has a unique `(subscriber_id, delivery_date)` pair, but `subscriber_id` is nullable and `status` defaults to `sent`. A connected implementation must require a valid subscriber, record the intended delivery date and explicitly persist the actual send outcome rather than rely on that default. The disconnected workflow scaffold does not implement delivery history persistence or guarantee idempotent retries.
+
 ---
 
 ## Prompt Used For Card Meaning
