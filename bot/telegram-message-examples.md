@@ -4,6 +4,8 @@ Safe demo copy for Daily Tarot Card Bot.
 
 No real users, chat IDs, bot tokens, or private data.
 
+The messages below are illustrative copy, not an executed conversation. The inactive [workflow scaffold](../n8n/workflow-placeholder.json) lists subscription and daily-card nodes but does not implement a connected opt-out flow; only show a subscription or opt-out confirmation after the corresponding subscriber-state change has been verified in a demo.
+
 ---
 
 ## Start / Subscribe Message
@@ -30,12 +32,14 @@ No real users, chat IDs, bot tokens, or private data.
 
 Позволь себе заметить хорошее и не обесценивать собственный прогресс. Сегодня важно идти туда, где больше света, спокойствия и живого интереса 🃏💛
 
-_Entertainment and self-reflection only. Not professional advice._
+_Только для развлечения и самоанализа. Не является профессиональной рекомендацией._
 ```
 
 ---
 
-## Error / No Subscribers Message
+## Operator Log / No Subscribers Message
+
+This describes a skipped batch for operators, not a notification to subscribers.
 
 ```text
 No active subscribers found for daily tarot delivery.
