@@ -1,6 +1,8 @@
 # 🔮 Daily Tarot Card Bot
 
-Telegram bot that sends a random daily tarot card every morning with an image, meaning, and short reflection.
+Telegram bot template for sending a random daily tarot card every morning with an image, meaning, and short reflection.
+
+> Repository status: the demo card dataset, SQL schema and an inactive, disconnected [n8n scaffold](n8n/workflow-placeholder.json) are provided. The features below describe the intended delivery workflow; scheduled sends and delivery-history handling are not verified end to end. Complete the [setup checklist](docs/setup-checklist.md) using test recipients before activating a schedule.
 
 > This project is for entertainment and self-reflection purposes only. It does not provide professional, medical, legal, financial, or psychological advice.
 
@@ -18,7 +20,7 @@ The project is designed as a portfolio-ready automation template built with **Te
 
 **Daily Tarot Card Bot** — это простой Telegram-бот с ежедневной картой Таро.
 
-Каждое утро бот выбирает случайную карту, отправляет изображение, краткое значение карты и небольшой совет дня.
+Целевой сценарий: каждое утро бот выбирает случайную карту, отправляет изображение, краткое значение и небольшой текст для размышления. В текущем репозитории есть демо-данные и неактивная заготовка workflow; автоматическую рассылку необходимо настроить и проверить.
 
 Проект подготовлен как портфолио-шаблон автоматизации на базе **Telegram Bot API, n8n, PostgreSQL и scheduled workflows**.
 
@@ -50,7 +52,7 @@ More details: [`docs/demo-screenshots.md`](docs/demo-screenshots.md)
 - Short meaning and reflection
 - PostgreSQL user and delivery history
 - Safe demo configuration
-- No payments or subscriptions
+- No payments or paid subscriptions
 - No personal predictions stored publicly
 
 ---
