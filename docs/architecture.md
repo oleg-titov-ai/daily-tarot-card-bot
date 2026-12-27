@@ -40,7 +40,7 @@ Illustrative target schedule (not the checked-in trigger setting):
 
 The bot sends cards only to users marked as active.
 
-A user becomes active after starting the Telegram bot.
+The intended subscription flow activates a user after an explicit subscription action. The disconnected placeholder's `Upsert Demo Subscriber` node inserts a fixed synthetic chat ID with `ON CONFLICT (chat_id) DO NOTHING`; it does not bind the incoming Telegram identity or reactivate an existing inactive subscriber. Before connecting it, define subscribe, unsubscribe and explicit re-subscribe behavior and verify that an inactive synthetic subscriber stays excluded until reactivated intentionally.
 
 ---
 
