@@ -57,6 +57,20 @@ ORDER BY d.created_at DESC;
 
 ---
 
+## Delivery Status Summary
+
+For an isolated demo, inspect counts without exposing subscriber identifiers, captions, or raw error messages. These are stored row counts, not proof that Telegram accepted the messages. `CURRENT_DATE` uses the database session timezone.
+
+```sql
+SELECT status, COUNT(*) AS delivery_rows
+FROM tarot_daily_deliveries
+WHERE delivery_date = CURRENT_DATE
+GROUP BY status
+ORDER BY status;
+```
+
+---
+
 ## Save Demo Delivery
 
 This creates a synthetic history row only; it does not send a Telegram message. The unique subscriber/date key makes repeated inserts for the same demo subscriber and database date a no-op. `CURRENT_DATE` follows the database session timezone; compare it with the intended workflow timezone before testing a daily schedule.
