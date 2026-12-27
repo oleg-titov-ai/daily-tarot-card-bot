@@ -41,6 +41,8 @@ Registro de entrega
 - workflows programados
 - dataset JSON de cartas
 
+El [dataset JSON](../bot/tarot-cards-demo.json) contiene 78 cartas, pero la [carga SQL de demostración](../sql/002_demo_data.sql) incluye solo 26. El nodo de selección del flujo actual elige entre cuatro nombres fijos y el nodo de imagen devuelve un ejemplo fijo del Sol; aún no existe una correspondencia operativa entre selección e imagen. Consulta las [notas de activos](../assets/README.md) y las [notas del flujo](../n8n/workflow-notes.md) antes de mostrar una entrega como verificada.
+
 ## Posibles mejoras
 
 - horario individual por usuario;
