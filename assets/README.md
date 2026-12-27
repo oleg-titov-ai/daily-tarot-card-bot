@@ -16,4 +16,6 @@ Do not upload card images unless you are sure the license allows public redistri
 
 For portfolio usage, the [demo card dataset](../bot/tarot-cards-demo.json) references remote image filenames rather than distributing image binaries. Linking an image does not establish permission to reuse it in a bot message or screenshot; review the source file page for reuse terms and attribution requirements separately from availability.
 
+The current JSON map contains 78 card names, while the [SQL demo seed](../sql/002_demo_data.sql) includes 26 cards (22 major arcana and four aces). A static comparison confirms the 26 seeded names, filenames and URL mappings agree with the JSON map. The remaining 52 JSON entries are not seeded by that script; do not describe a fresh SQL demo as a complete deck. This comparison checks the repository files only, not remote image availability or reuse rights.
+
 Before a demo, verify that each referenced image URL resolves to the intended image. Keep the text-only fallback marked untested until its behavior has been verified in the local workflow.
