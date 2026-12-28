@@ -8,7 +8,7 @@ The project is positioned as an entertainment and self-reflection product, not a
 
 ## User Journey
 
-The diagram describes the intended flow. The [public n8n placeholder](../n8n/workflow-placeholder.json) is inactive and has no node connections; the demo SQL defines subscriber, card, and delivery-history tables. A configured local workflow and delivery tests are still required to demonstrate the complete sequence.
+The diagram describes the intended flow. The [public n8n placeholder](../n8n/workflow-placeholder.json) is inactive and has no node connections; the demo SQL defines subscriber, card, and delivery-history tables. A configured local workflow and delivery tests are still required to demonstrate the complete sequence. The `Generate Card Meaning` node supplies a prompt but the scaffold contains no connected language-model node; demonstrate authored sample captions separately until a local model binding and output validation have been configured.
 
 ```text
 User subscribes
