@@ -103,7 +103,7 @@ ON CONFLICT (subscriber_id, delivery_date) DO NOTHING;
 
 ## Disable Subscriber
 
-Run this only for the synthetic demo subscriber. It changes the active flag but does not erase existing delivery history.
+Run this only for the synthetic demo subscriber. It changes the active flag but does not erase existing delivery history. Rerunning the [demo seed](002_demo_data.sql) explicitly sets the synthetic subscriber back to active and also reactivates the listed cards; it does not clear delivery rows. To test unsubscribe behavior, inspect the active list after the update without reloading the seed, and keep any pre-existing delivery history distinct from new test sends.
 
 ```sql
 UPDATE tarot_subscribers
