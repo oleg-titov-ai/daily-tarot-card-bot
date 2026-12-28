@@ -23,6 +23,8 @@ The messages below are illustrative copy, not an executed conversation. The inac
 
 ## Daily Card Caption Example
 
+This authored Sun caption illustrates the intended tone and disclaimer; it is not generated output from the current workflow scaffold. See [workflow notes](../n8n/workflow-notes.md#public-demo-workflow-nodes) for the pending card-to-payload mapping check.
+
 ```text
 Сегодняшняя карта — Солнце.
 
