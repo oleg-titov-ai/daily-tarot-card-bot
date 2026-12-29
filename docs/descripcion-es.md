@@ -6,7 +6,7 @@
 
 El proyecto está diseñado para entretenimiento y autoobservación. No ofrece asesoramiento profesional.
 
-El repositorio contiene tablas de demostración y un [flujo de n8n](../n8n/workflow-placeholder.json) inactivo y sin conexiones entre nodos. La entrega programada requiere configuración y pruebas locales.
+El repositorio contiene tablas de demostración y un [flujo de n8n](../n8n/workflow-placeholder.json) inactivo y sin conexiones entre nodos. La entrega programada requiere configuración y pruebas locales. El nodo `Generate Card Meaning` incluye una instrucción para generar texto, pero no tiene un modelo de lenguaje conectado en el flujo de ejemplo. Hasta configurar y validar esa integración, presenta los textos de ejemplo como contenido ilustrativo.
 
 ## Funciones previstas
 
