@@ -21,6 +21,8 @@ Before opening an issue:
 - whether the issue is related to Telegram, n8n, PostgreSQL, or scheduling;
 - safe logs with private data removed.
 
+For a scheduled-delivery issue, distinguish selection of an active synthetic subscriber, preparation of the card payload, and the actual delivery outcome. The inactive [workflow placeholder](n8n/workflow-placeholder.json) does not establish successful delivery or persistence of delivery history; see the [workflow notes](n8n/workflow-notes.md).
+
 ## What Not to Include
 
 Do not include Telegram tokens, real chat IDs, real user IDs, private messages, n8n credentials, production webhook URLs, database passwords, or `.env` files.
