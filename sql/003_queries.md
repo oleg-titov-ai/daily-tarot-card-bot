@@ -40,6 +40,8 @@ LIMIT 1;
 
 ## Today's Deliveries
 
+The left joins preserve existing delivery rows when related data is absent. In the demo schema, deleting a card sets its delivery-history `card_id` to null, so the displayed card name can be blank; deleting a subscriber instead cascades to associated history rows. A missing row is therefore not evidence that a delivery never occurred.
+
 ```sql
 SELECT
     d.delivery_date,
