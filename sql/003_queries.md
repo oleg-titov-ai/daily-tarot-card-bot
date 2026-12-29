@@ -73,7 +73,7 @@ ORDER BY status;
 
 ## Save Demo Delivery
 
-This creates a synthetic history row only; it does not send a Telegram message. The unique subscriber/date key makes repeated inserts for the same demo subscriber and database date a no-op. `CURRENT_DATE` follows the database session timezone; compare it with the intended workflow timezone before testing a daily schedule.
+This creates a synthetic history row only; it does not send a Telegram message. The unique subscriber/date key makes repeated inserts for the same demo subscriber and database date a no-op. The query also inserts zero rows if that subscriber is missing or inactive, or if no active card exists. Check the inserted row count and existing demo history before treating a successful SQL statement as a newly recorded delivery. `CURRENT_DATE` follows the database session timezone; compare it with the intended workflow timezone before testing a daily schedule.
 
 ```sql
 INSERT INTO tarot_daily_deliveries (
