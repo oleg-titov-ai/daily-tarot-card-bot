@@ -14,7 +14,7 @@ Check generated captions against Telegram length limits before deployment so sch
 
 Verify retry delays are bounded and use backoff so a temporary Telegram outage does not create a rapid request loop.
 
-Check a small weekly sample for repeated card-and-caption combinations so accidental content duplication is caught before scheduled delivery.
+In a connected demo, compare repeated card-and-caption combinations separately from duplicate sends. The [demo delivery schema](../sql/001_schema.sql) uses a subscriber/date key, not a unique card or caption key; a repeated random choice on a different day is not proof of duplicate delivery. Verify retries against the intended subscriber and delivery date.
 
 Restart the scheduler in a test environment and confirm a missed run is not replayed twice.
 
