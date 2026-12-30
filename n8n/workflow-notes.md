@@ -65,6 +65,8 @@ Prepare Telegram Photo Payload
 Send Daily Card
 ```
 
+In the intended subscription branch, persist and confirm the subscriber state before sending a success acknowledgement. The historical node order above places the message first, and the inactive [workflow placeholder](workflow-placeholder.json) has no connections; neither establishes that a welcome message corresponds to a stored active subscription. Test a failed synthetic database operation without sending a success message.
+
 The inactive [workflow placeholder](workflow-placeholder.json) selects one of four hard-coded card names in `Random Tarot Card`, but `Prepare Telegram Photo Payload` returns a fixed Sun image, demo chat ID and generic caption independently of the selection. This is an illustrative payload, not a working card-to-image mapping. Before a connected demo, use the same selected card record for the localized title, image and caption; verify two distinct synthetic selections produce matching output without sending anything to a real subscriber.
 
 Before enabling a demo schedule, use the [delivery test checklist](../docs/setup-checklist.md#5-delivery-test) to verify duplicate protection and delivery history with synthetic subscribers. The [demo schema](../sql/001_schema.sql) has a unique `(subscriber_id, delivery_date)` pair, but `subscriber_id` is nullable and `status` defaults to `sent`. A connected implementation must require a valid subscriber, record the intended delivery date and explicitly persist the actual send outcome rather than rely on that default. The disconnected workflow scaffold does not implement delivery history persistence or guarantee idempotent retries.
