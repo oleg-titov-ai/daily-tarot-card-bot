@@ -4,7 +4,7 @@ Use this note when preparing a public demo of the repository.
 
 ## Demo Goals
 
-- Use the [Telegram message examples](../bot/telegram-message-examples.md) to show subscription, a daily card, and unsubscribe behavior. For a live walkthrough, use an isolated test recipient and keep the entertainment disclaimer visible.
+- Use the [Telegram message examples](../bot/telegram-message-examples.md) to illustrate the intended subscription, daily card, and unsubscribe behavior. The [workflow scaffold](../n8n/workflow-notes.md) is inactive and not connected end to end; a connected walkthrough must verify subscriber state and the actual delivery result with an isolated test recipient before claiming either feature works. Keep the entertainment disclaimer visible.
 - Explain the automation flow.
 - Keep scheduling behavior understandable.
 - Use demo values only.
