@@ -77,6 +77,6 @@ The bot sends:
 
 ### Delivery History
 
-The [demo schema](../sql/001_schema.sql) defines `tarot_daily_deliveries` with a unique `(subscriber_id, delivery_date)` key. This prevents duplicate history rows for a subscriber on a date, but does not by itself prevent duplicate Telegram sends. Before deployment, coordinate delivery attempts around the same local-date key and verify the retry behavior in an isolated demo.
+The [demo schema](../sql/001_schema.sql) defines `tarot_daily_deliveries` with a unique `(subscriber_id, delivery_date)` key. This prevents duplicate history rows for a non-null subscriber on a date, but does not by itself prevent duplicate Telegram sends. The schema allows `subscriber_id` to be null and defaults `status` to `sent`; a stored row alone is not evidence that a known recipient received a message. Require a valid subscriber and an explicit delivery outcome in the future connected workflow. Before deployment, coordinate delivery attempts around the same local-date key and verify the retry behavior in an isolated demo.
 
 The foreign keys also have different retention behavior: deleting a subscriber removes that subscriber's delivery history, while deleting a card retains delivery rows and sets `card_id` to `NULL`. Define the intended retention and reporting behavior before enabling deletion workflows; verify it only using synthetic subscribers and cards.
