@@ -12,6 +12,6 @@ Before enabling scheduled delivery:
 - Confirm a failed content-generation step cannot trigger an empty subscriber broadcast.
 - Record the eligible-subscriber count at send start so delivery totals can be reconciled safely.
 - Send a preview to a test recipient before enabling a changed production schedule.
-- Check that the next scheduled card is not a duplicate of the previous delivered item.
+- If a no-consecutive-repeat selection policy is implemented, verify it using a synthetic prior delivery. The current [workflow scaffold](../n8n/workflow-notes.md#public-demo-workflow-nodes) does not enforce that policy; a repeated random choice is not by itself evidence of a duplicate delivery.
 - Verify preview deliveries are excluded from production delivery metrics.
 - Review fallback copy after template changes so it remains complete without generated media.
