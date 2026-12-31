@@ -32,7 +32,7 @@ delivery result is logged
 - PostgreSQL subscriber storage;
 - scheduled n8n workflow;
 - random card selection;
-- card image and text dataset;
+- card-name and image-filename catalog ([JSON map](../bot/tarot-cards-demo.json)), with illustrative captions documented separately in [message examples](../bot/telegram-message-examples.md);
 - daily message delivery;
 - delivery history;
 - safe demo configuration.
