@@ -64,7 +64,7 @@ Use this checklist to configure the bot safely.
 - [ ] Re-running the same scheduled batch does not send a duplicate card to the same user.
 - [ ] Confirm each scheduled batch uses a stable identifier for duplicate protection.
 - [ ] Include the stable batch identifier in non-sensitive completion logs for troubleshooting.
-- [ ] Confirm the delivery record is written only after Telegram accepts the message.
+- [ ] Confirm a delivery is marked `sent` only after Telegram accepts the message. Pending or failed attempt records may exist before acceptance; they must not be reported as successful sends.
 - [ ] Confirm concurrent workers cannot send two cards to the same user for one batch.
 - [ ] Confirm the saved delivery timestamp uses the workflow's configured timezone.
 - [ ] Confirm one user's delivery failure does not stop delivery attempts for other active users.
@@ -86,7 +86,7 @@ Use this checklist to configure the bot safely.
 - [ ] Reconcile the completion summary totals with persisted delivery records after each test batch.
 - [ ] Compare the selected recipient count with the expected active-user count before starting a large batch.
 - [ ] Confirm retries preserve the original recipient order used for the batch audit.
-- [ ] Confirm sent, skipped, retried, and failed totals add up to the selected recipient count.
+- [ ] Reconcile the selected recipient count against mutually exclusive terminal outcomes (sent, skipped, failed) after the batch completes. Track retries separately because a retried recipient can later be sent or failed; do not add retry attempts to the recipient total.
 - [ ] Record the batch completion timestamp in the configured timezone for later audit comparison.
 - [ ] Define how long non-sensitive batch audit summaries are retained.
 - [ ] Confirm a new scheduled batch cannot start while the previous batch still holds its delivery lock.
