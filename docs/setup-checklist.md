@@ -41,7 +41,7 @@ Use this checklist to configure the bot safely.
 - [ ] Make sure image rights allow public usage.
 - [ ] Do not include copyrighted card images unless allowed.
 - [ ] Verify a text-only fallback is used when an image asset is unavailable.
-- [ ] Validate that every demo card has a unique ID and non-empty meaning text.
+- [ ] Check the [demo image map](../bot/tarot-cards-demo.json) for distinct card names and non-empty image filenames. The [database schema](../sql/001_schema.sql) assigns card IDs; neither source contains card meaning text, so verify non-empty localized meanings separately when the caption-generation workflow is connected.
 - [ ] Confirm every active demo card references an available image or the documented fallback.
 - [ ] Confirm card titles, meanings, and fallback text use the same configured locale.
 - [ ] Verify random selection excludes inactive or incomplete card records.
