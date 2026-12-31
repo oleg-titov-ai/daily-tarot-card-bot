@@ -61,7 +61,7 @@ ORDER BY d.created_at DESC;
 
 ## Delivery Status Summary
 
-For an isolated demo, inspect counts without exposing subscriber identifiers, captions, or raw error messages. These are stored row counts, not proof that Telegram accepted the messages. `CURRENT_DATE` uses the database session timezone.
+For an isolated demo, inspect counts without exposing subscriber identifiers, captions, or raw error messages. These are stored row counts, not proof that Telegram accepted the messages. The demo schema uses a text `status` column with default `sent` and no constraint limiting status values. Review unexpected status groups explicitly rather than counting them as successful deliveries. `CURRENT_DATE` uses the database session timezone.
 
 ```sql
 SELECT status, COUNT(*) AS delivery_rows
