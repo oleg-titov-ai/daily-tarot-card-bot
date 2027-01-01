@@ -66,7 +66,7 @@ Use this checklist to configure the bot safely.
 - [ ] Include the stable batch identifier in non-sensitive completion logs for troubleshooting.
 - [ ] Confirm a delivery is marked `sent` only after Telegram accepts the message. Pending or failed attempt records may exist before acceptance; they must not be reported as successful sends.
 - [ ] Confirm concurrent workers cannot send two cards to the same user for one batch.
-- [ ] Confirm the saved delivery timestamp uses the workflow's configured timezone.
+- [ ] Confirm the stored `delivery_date` matches the intended workflow-local calendar date and that `created_at` is interpreted as the record creation timestamp, not proof of Telegram acceptance. The demo schema uses `DATE DEFAULT CURRENT_DATE` and `TIMESTAMPTZ DEFAULT now()` respectively; check the database session timezone when displaying timestamps and testing a batch around midnight.
 - [ ] Confirm one user's delivery failure does not stop delivery attempts for other active users.
 - [ ] Inactive users are excluded from scheduled delivery.
 - [ ] Confirm paused subscribers remain excluded after a workflow restart.
