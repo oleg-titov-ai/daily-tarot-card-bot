@@ -69,6 +69,8 @@ In the intended subscription branch, persist and confirm the subscriber state be
 
 The inactive [workflow placeholder](workflow-placeholder.json) selects one of four hard-coded card names in `Random Tarot Card`, but `Prepare Telegram Photo Payload` returns a fixed Sun image, demo chat ID and generic caption independently of the selection. This is an illustrative payload, not a working card-to-image mapping. Before a connected demo, use the same selected card record for the localized title, image and caption; verify two distinct synthetic selections produce matching output without sending anything to a real subscriber.
 
+The placeholder's `Select Active Subscribers` query returns chat IDs for active rows only. It does not carry the database subscriber ID, establish an ordering, or recheck activity before the send. For a connected workflow, preserve the recipient identity throughout selection, card generation and delivery persistence; verify the handoff with two distinct synthetic subscribers and ensure a newly paused recipient is skipped.
+
 Before enabling a demo schedule, use the [delivery test checklist](../docs/setup-checklist.md#5-delivery-test) to verify duplicate protection and delivery history with synthetic subscribers. The [demo schema](../sql/001_schema.sql) has a unique `(subscriber_id, delivery_date)` pair, but `subscriber_id` is nullable and `status` defaults to `sent`. A connected implementation must require a valid subscriber, record the intended delivery date and explicitly persist the actual send outcome rather than rely on that default. The disconnected workflow scaffold does not implement delivery history persistence or guarantee idempotent retries.
 
 ---
