@@ -17,7 +17,7 @@ Use this checklist to configure the bot safely.
 
 - [ ] Create PostgreSQL database.
 - [ ] Run `sql/001_schema.sql`.
-- [ ] Load demo cards from `sql/002_demo_data.sql` only in an isolated demo database.
+- [ ] Load `sql/002_demo_data.sql` only in a fresh isolated demo database for a baseline test. Expect one active synthetic subscriber, 26 active cards (22 major arcana and four aces), and zero delivery rows; the seed reactivates existing sample records but does not clear delivery history.
 - [ ] Before enabling any schedule, verify the active recipient list and active cards. For demo runs, use only intended test users and the demo card dataset.
 
 ---
@@ -98,13 +98,9 @@ Use this checklist to configure the bot safely.
 - [ ] Confirm the active demo-card count matches the documented test dataset before a portfolio run.
 - [ ] Confirm demo screenshots show only synthetic subscriber and delivery data.
 - [ ] Verify the same demo seed produces a reproducible card-selection test when deterministic behavior is required.
-- [ ] Confirm a demo batch can be rerun after clearing test state without leaving stale delivery locks.
-- [ ] Reset demo delivery history before a new portfolio capture so batch counts start from a known baseline.
-- [ ] Confirm the first batch after a demo reset starts with no pending, retried, or failed delivery records.
-- [ ] Confirm the demo batch baseline includes zero successful deliveries before capturing a fresh end-to-end walkthrough.
+- [ ] Before each new portfolio capture in the isolated demo, verify zero prior delivery rows and, once retry and lock tracking are implemented, zero pending retries and stale locks. Repeat the reset and verify the same baseline before running the batch.
 - [ ] Save the aggregate demo batch summary with the walkthrough notes so screenshots can be checked against the recorded totals.
 - [ ] Confirm the saved demo batch summary and persisted delivery totals still match after reopening the walkthrough notes.
-- [ ] Confirm the next demo run starts from a zeroed aggregate delivery baseline after cleanup.
 
 ---
 
