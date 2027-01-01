@@ -40,7 +40,7 @@ LIMIT 1;
 
 ## Today's Deliveries
 
-The left joins preserve existing delivery rows when related data is absent. In the demo schema, deleting a card sets its delivery-history `card_id` to null, so the displayed card name can be blank; deleting a subscriber instead cascades to associated history rows. A missing row is therefore not evidence that a delivery never occurred.
+The left joins preserve existing delivery rows when related data is absent. In the demo schema, deleting a card sets its delivery-history `card_id` to null, so the displayed card name can be blank; deleting a subscriber instead cascades to associated history rows. A missing row is therefore not evidence that a delivery never occurred. The delivery row ID breaks ties when several rows share the same creation timestamp, giving a stable review order within the same result set.
 
 ```sql
 SELECT
@@ -54,7 +54,7 @@ FROM tarot_daily_deliveries d
 LEFT JOIN tarot_subscribers s ON s.id = d.subscriber_id
 LEFT JOIN tarot_cards c ON c.id = d.card_id
 WHERE d.delivery_date = CURRENT_DATE
-ORDER BY d.created_at DESC;
+ORDER BY d.created_at DESC, d.id DESC;
 ```
 
 ---
