@@ -1,6 +1,6 @@
 # Maintenance checklist
 
-Before a scheduled demo, verify active-subscriber filtering, card image fallbacks, readable captions, and the absence of real Telegram identifiers.
+The checked-in [workflow placeholder](../n8n/workflow-placeholder.json) is inactive and has no node connections; the scheduling and delivery checks below are pending acceptance criteria for a connected synthetic demo, not recorded test results. Before connecting it, review the [workflow notes](../n8n/workflow-notes.md), verify the absence of real Telegram identifiers and keep any test destinations isolated.
 
 Verify the configured timezone and daylight-saving behavior before enabling scheduled delivery in a new environment.
 
@@ -10,7 +10,7 @@ Confirm a paused or unsubscribed recipient is excluded before each scheduled bat
 
 Review delivery logs after retries to confirm each recipient receives no more than one daily card.
 
-Check generated captions against Telegram length limits before deployment so scheduled messages do not fail unexpectedly.
+Check generated captions for readability and Telegram length limits before deployment so scheduled messages do not fail unexpectedly.
 
 Verify retry delays are bounded and use backoff so a temporary Telegram outage does not create a rapid request loop.
 
