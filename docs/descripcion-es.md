@@ -52,7 +52,7 @@ El [dataset JSON](../bot/tarot-cards-demo.json) contiene 78 cartas, pero la [car
 - estadísticas de entrega;
 - verificación de reintentos para evitar envíos duplicados (la clave única de historial no impide por sí sola el reenvío de mensajes).
 
-El historial de demostración utiliza la fecha de entrega; `CURRENT_DATE` depende de la zona horaria de la sesión de PostgreSQL. Antes de validar el envío diario, comprueba que coincida con la zona horaria prevista del flujo. Consulta las [consultas SQL de ejemplo](../sql/003_queries.md).
+El historial de demostración utiliza la fecha de entrega; `CURRENT_DATE` depende de la zona horaria de la sesión de PostgreSQL. Antes de validar el envío diario, comprueba que coincida con la zona horaria prevista del flujo. La carga de datos de ejemplo vuelve a activar al suscriptor sintético y las cartas incluidas, pero no elimina el historial de entregas. Para comprobar una baja, revisa el estado del suscriptor sin repetir la carga; para comparar ejecuciones desde cero, usa una base de demostración aislada y nueva. Consulta las [consultas SQL de ejemplo](../sql/003_queries.md).
 
 ## Aviso
 
